@@ -1,0 +1,20 @@
+Opening
+“Today I’m demoing a local AI chat app built with FastAPI, LlamaIndex, and Ollama. The goal is to show a simple RAG setup that runs locally and streams answers in the browser.”
+
+What the app does
+“This app does not use an external vector database like Qdrant. Instead, it loads four built-in sample text snippets at startup, turns them into embeddings, and stores them in an in-memory vector index. When I ask a question, it searches those snippets for relevant context and sends that context to the model.”
+
+How it works
+“The backend is a FastAPI app. Ollama provides two local models: qwen2.5 for generating answers and nomic-embed-text for embeddings. LlamaIndex handles the retrieval pipeline and query flow. The response is streamed back to the UI token by token.”
+
+Architecture
+“There are two run modes: local and Docker. In local mode, the app connects to Ollama on localhost:11434. In Docker mode, the app and Ollama run together on the same network, and a helper container pulls the required models on startup.”
+
+Live demo
+“Now I’ll ask a question like: What is RAG?
+You can see the app first retrieves the most relevant snippet from the built-in sample texts, then streams the answer live in the chat window.”
+
+“If I ask a follow-up question, the app can include the previous conversation in the request, so the interaction feels more natural.”
+
+Closing
+“So the main takeaway is: this is a lightweight, fully local RAG demo with a simple architecture, streaming responses, and no cloud dependency. It’s a good base for adding more documents, persistence, or a larger knowledge base later.”
