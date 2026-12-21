@@ -2,22 +2,24 @@
 
 A basic local RAG (Retrieval-Augmented Generation) chat app with streaming responses. Ask questions against a set of built-in sample documents — everything runs on your machine, no cloud required.
 
-**Stack:** FastAPI · LlamaIndex · Ollama (`qwen2.5`, `nomic-embed-text`) · Python 3.12
+**Stack:** FastAPI · LlamaIndex · Ollama (`qwen2.5`, `nomic-embed-text`) · Python 3.14
 
-![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
+![Python 3.14](https://img.shields.io/badge/Python-3.14-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Ollama](https://img.shields.io/badge/Models-Ollama-black)
 
 ## Prerequisites
 
 - **Docker setup:** Docker Desktop (or Docker Engine) with Docker Compose v2, plus internet access on first startup to download the Ollama models.
-- **Local setup:** Python 3.12 and [Ollama](https://ollama.com/download) installed and running. Pull `qwen2.5:latest` and `nomic-embed-text:latest` before starting the app.
+- **Local setup:** Python 3.14 and [Ollama](https://ollama.com/download) installed and running. Pull `qwen2.5:latest` and `nomic-embed-text:latest` before starting the app.
+
+> **Model quality and performance:** `qwen2.5` is the basic default model. A higher-end LLM may produce better results, but can use more system resources and slow response times. Performance depends on the model and its parameter values.
 
 ## Technologies and tools
 
 | Technology or tool | Use |
 | --- | --- |
-| Python 3.12 and FastAPI | Application language and HTTP API. |
+| Python 3.14 and FastAPI | Application language and HTTP API. |
 | LlamaIndex | Document indexing and retrieval-augmented generation. |
 | Ollama (`qwen2.5`, `nomic-embed-text`) | Local answer generation and embeddings. |
 | Docker and Docker Compose | Container builds and local service orchestration. |
@@ -171,7 +173,7 @@ docker compose logs -f ollama
 
 ### Prerequisites
 
-- [Python 3.12](https://www.python.org/downloads/)
+- [Python 3.14](https://www.python.org/downloads/)
 - [Ollama](https://ollama.com/download) installed and running locally
 
 ### Steps
@@ -369,9 +371,9 @@ The compose file defines **3 services** and **1 persistent volume**:
 ### 🐋 Dockerfile — Detailed Breakdown
 
 ```dockerfile
-FROM python:3.12-slim
+FROM python:3.14-slim
 ```
-Uses the official Python 3.12 slim image as the base — minimal OS footprint, no unnecessary system packages.
+Uses the official Python 3.14 slim image as the base — minimal OS footprint, no unnecessary system packages.
 
 ```dockerfile
 WORKDIR /app
